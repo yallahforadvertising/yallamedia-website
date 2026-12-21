@@ -1,0 +1,216 @@
+{
+  "contact": {
+    "email": "Info@yallamedia.com.qa",
+    "phone": "+974 7111 0400",
+    "whatsapp": "+974 3007 1994",
+    "instagram": "yallamedia.qa"
+  },
+  "categories": [
+    {
+      "en": "Food & Beverage",
+      "ar": "الأغذية والمشروبات"
+    },
+    {
+      "en": "Salon & Beauty",
+      "ar": "الصالونات والتجميل"
+    },
+    {
+      "en": "Automotive",
+      "ar": "السيارات"
+    },
+    {
+      "en": "Trading & Services",
+      "ar": "التجارة والخدمات"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Qahwa & Qoot",
+      "nameAr": "قهوة و قوت",
+      "category": "Food & Beverage",
+      "instagram": "qahwa_qoot",
+      "logo": "assets/partners/qahwa-qoot.png"
+    },
+    {
+      "name": "Kelmarra",
+      "nameAr": "كل مرّة",
+      "category": "Food & Beverage",
+      "instagram": "kelmarra.resto",
+      "logo": "assets/partners/kelmarra.png"
+    },
+    {
+      "name": "Lelys Salon",
+      "nameAr": "صالون لي ليس",
+      "category": "Salon & Beauty",
+      "instagram": "lelyssalon",
+      "logo": "assets/partners/lelys-salon.png"
+    },
+    {
+      "name": "Russian Salon",
+      "nameAr": "الصالون الروسي",
+      "category": "Salon & Beauty",
+      "instagram": "russiansalon",
+      "logo": "assets/partners/russian-salon.png"
+    },
+    {
+      "name": "The B Fit",
+      "nameAr": "ذا بي فت",
+      "category": "Food & Beverage",
+      "instagram": "thebfit.qa",
+      "logo": "assets/partners/the-b-fit.png"
+    },
+    {
+      "name": "Deals On Wheels",
+      "nameAr": "ديلز أون ويلز",
+      "category": "Automotive",
+      "instagram": "dealsonwheelsqatar",
+      "logo": "assets/partners/deals-on-wheels.png"
+    },
+    {
+      "name": "Nano Safe",
+      "nameAr": "نانو سيف",
+      "category": "Trading & Services",
+      "instagram": "nanosafe.qtr",
+      "logo": "assets/partners/nano-safe.png"
+    },
+    {
+      "name": "Dehleez Trading",
+      "nameAr": "دهليز للتجارة",
+      "category": "Trading & Services",
+      "instagram": "dehleez.trading",
+      "logo": "assets/partners/dehleez.png"
+    },
+    {
+      "name": "Wafra Trade",
+      "nameAr": "وفرة للتجارة",
+      "category": "Trading & Services",
+      "instagram": "wafratradeqtr",
+      "logo": "assets/partners/wafra-trade.png"
+    },
+    {
+      "name": "Vexa",
+      "nameAr": "فيكسا",
+      "category": "Trading & Services",
+      "instagram": "vexa_qa",
+      "logo": "assets/partners/vexa.png"
+    },
+    {
+      "name": "Soline Boutique",
+      "nameAr": "سولين بوتيك",
+      "category": "Trading & Services",
+      "instagram": "soline.boutique",
+      "logo": "assets/partners/soline-boutique.png"
+    },
+    {
+      "name": "Al Faria",
+      "nameAr": "الفريه",
+      "category": "Food & Beverage",
+      "instagram": "alfaria.qat",
+      "logo": "assets/partners/al-faria.png"
+    }
+  ],
+  "services": [
+    {
+      "en": {
+        "title": "Creative Advertising",
+        "desc": "Campaign ideas and ad creative that people stop scrolling for."
+      },
+      "ar": {
+        "title": "إعلان إبداعي",
+        "desc": "أفكار حملات وتصاميم إعلانية توقف التمرير."
+      }
+    },
+    {
+      "en": {
+        "title": "Social Media Management",
+        "desc": "Content calendars, posting and community replies, handled every week."
+      },
+      "ar": {
+        "title": "إدارة السوشيال ميديا",
+        "desc": "خطط محتوى ونشر وردود على المتابعين كل أسبوع."
+      }
+    },
+    {
+      "en": {
+        "title": "Reels & Video Production",
+        "desc": "Short-form video scripted, shot and edited for Instagram and TikTok."
+      },
+      "ar": {
+        "title": "إنتاج الريلز والفيديو",
+        "desc": "فيديوهات قصيرة نكتبها ونصوّرها ونمنتجها لإنستغرام وتيك توك."
+      }
+    },
+    {
+      "en": {
+        "title": "Brand Identity",
+        "desc": "Logos, colours and visual systems that make your brand instantly yours."
+      },
+      "ar": {
+        "title": "الهوية البصرية",
+        "desc": "شعارات وألوان وأنظمة بصرية تجعل علامتك مميزة من أول نظرة."
+      }
+    },
+    {
+      "en": {
+        "title": "Paid Ads",
+        "desc": "Meta, TikTok and Snapchat campaigns targeted to customers in Qatar."
+      },
+      "ar": {
+        "title": "الإعلانات الممولة",
+        "desc": "حملات على ميتا وتيك توك وسناب شات تستهدف عملاءك في قطر."
+      }
+    },
+    {
+      "en": {
+        "title": "Digital Marketing Strategy",
+        "desc": "A clear growth plan with goals, channels and monthly reporting."
+      },
+      "ar": {
+        "title": "استراتيجية التسويق الرقمي",
+        "desc": "خطة نمو واضحة بأهداف وقنوات وتقارير شهرية."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "en": {
+        "title": "Discover",
+        "desc": "We learn your brand, audience and goals."
+      },
+      "ar": {
+        "title": "نكتشف",
+        "desc": "نتعرّف على علامتك وجمهورك وأهدافك."
+      }
+    },
+    {
+      "en": {
+        "title": "Create",
+        "desc": "We craft the concept, visuals and content."
+      },
+      "ar": {
+        "title": "نبتكر",
+        "desc": "نصمم الفكرة والمرئيات والمحتوى."
+      }
+    },
+    {
+      "en": {
+        "title": "Launch",
+        "desc": "We publish and run campaigns across platforms."
+      },
+      "ar": {
+        "title": "نطلق",
+        "desc": "ننشر ونشغّل الحملات على كل المنصات."
+      }
+    },
+    {
+      "en": {
+        "title": "Grow",
+        "desc": "We track results and improve every month."
+      },
+      "ar": {
+        "title": "ننمو",
+        "desc": "نتابع النتائج ونطوّرها كل شهر."
+      }
+    }
+  ]
+}

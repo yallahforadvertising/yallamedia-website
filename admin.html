@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yalla Admin | لوحة التحكم</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@600;700&family=Archivo:ital,wght@1,900&display=swap">
+<style>
+:root{--bg:#0A0A0B;--card:#121214;--line:#26262B;--text:#F4F4F5;--muted:#A8A8AE;--accent:#E5245A;--deep:#7E072F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+[lang=ar],.ar{font-family:Cairo,Inter,sans-serif}
+a{color:#FF5C86}
+header{position:sticky;top:0;z-index:5;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-size:20px}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand span{color:var(--accent)}
+.grow{flex:1}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h2{margin:0;font-size:22px}
+h2 small{font:600 15px Cairo,sans-serif;color:var(--muted);margin-left:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--text);background:#0B0B0D;border:1px solid #33333A;border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+button{font:600 14px Inter,sans-serif;border-radius:999px;padding:10px 18px;border:1px solid #3A3A40;background:transparent;color:var(--text);cursor:pointer;min-height:40px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.danger{color:#FF8FA9;border-color:#5A2232}
+button.small{padding:6px 12px;min-height:34px;font-size:13px}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;background:#0E0E10}
+.item-head{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:10px;flex-wrap:wrap}
+.item-head .num{margin-right:auto;font-family:Archivo,sans-serif;font-style:italic;font-weight:900;color:var(--accent)}
+.partner{display:grid;grid-template-columns:120px 1fr;gap:16px}
+.logo{width:120px;height:120px;border-radius:16px;background:#fff;object-fit:cover;display:block}
+.logo-box{display:flex;flex-direction:column;gap:8px;align-items:center}
+.file{position:relative;overflow:hidden;display:inline-block}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.status{font-size:14px;color:var(--muted)}
+.status.ok{color:#6EE7A8}.status.err{color:#FF8FA9}
+.note{font-size:13px;color:var(--muted);margin:0}
+.pill{font-size:12px;border:1px solid #33333A;border-radius:999px;padding:3px 10px;color:var(--muted)}
+#login{max-width:560px;margin:40px auto}
+@media (max-width:640px){.partner{grid-template-columns:1fr}.logo-box{flex-direction:row}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><img src="assets/favicon.png" alt="" onerror="this.style.display='none'">YALLA<span>ADMIN</span></div>
+    <span class="ar" style="color:var(--muted)">لوحة تحكم الموقع</span>
+    <div class="grow"></div>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+    <button id="viewSite" class="small" type="button" hidden>View website</button>
+    <button id="logout" class="small" type="button" hidden>Sign out</button>
+    <button id="saveBtn" class="primary" type="button" hidden disabled>Save &amp; publish</button>
+  </div>
+</header>
+
+<main>
+  <section id="login" class="panel">
+    <div class="panel-head"><h2>Sign in <small>تسجيل الدخول</small></h2></div>
+    <p class="note">Paste your GitHub access token for the website. It is kept only in this browser and sent only to GitHub.</p>
+    <form id="loginForm" style="display:flex;flex-direction:column;gap:14px;margin-top:10px">
+      <div class="grid2">
+        <label>GitHub account<input id="owner" value="yallahforadvertising" autocomplete="off"></label>
+        <label>Repository<input id="repo" value="yallamedia-website" autocomplete="off"></label>
+      </div>
+      <label>Access token<input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input id="remember" type="checkbox" style="width:auto"> Remember on this computer</label>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button id="connect" class="primary" type="submit">Sign in</button>
+        <span id="loginStatus" class="status" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <div id="editor" hidden>
+    <section class="panel">
+      <div class="panel-head"><h2>Contact details <small>بيانات التواصل</small></h2></div>
+      <div class="grid2">
+        <label>Email<input data-path="contact.email" type="email"></label>
+        <label>Phone (calls)<input data-path="contact.phone" inputmode="tel"></label>
+        <label>WhatsApp<input data-path="contact.whatsapp" inputmode="tel"></label>
+        <label>Instagram handle<input data-path="contact.instagram" data-kind="handle"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Partners <small>الشركاء</small></h2><span id="pcount" class="pill"></span><div class="grow"></div><button class="small" type="button" data-action="add-partner">+ Add partner</button></div>
+      <p class="note">Logos: square images work best. They are resized automatically.</p>
+      <div id="partners"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Partner categories <small>فئات الشركاء</small></h2><div class="grow"></div><button class="small" type="button" data-action="add-category">+ Add category</button></div>
+      <p class="note">A category only shows on the website when at least one partner is in it.</p>
+      <div id="categories"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Services <small>خدماتنا</small></h2><div class="grow"></div><button class="small" type="button" data-action="add-service">+ Add service</button></div>
+      <div id="services"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>How we work <small>طريقة عملنا</small></h2><div class="grow"></div><button class="small" type="button" data-action="add-step">+ Add step</button></div>
+      <div id="steps"></div>
+    </section>
+
+    <p class="note" style="text-align:center;margin:30px 0">After you press <b>Save &amp; publish</b>, the website updates within about 1–2 minutes.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = { owner: '', repo: '', token: '', branch: 'main' };
+  var data = null, sha = null, dirty = false;
+  var uploads = {};   // path -> base64 png (new logos waiting to be saved)
+  var previews = {};  // path -> data URL for display
+
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function status(msg, kind) { var s = $('status'); s.textContent = msg; s.className = 'status ' + (kind || ''); }
+  function setDirty(v) { dirty = v; $('saveBtn').disabled = !v; if (v) status('Unsaved changes', ''); }
+
+  function gh(method, path, body) {
+    var url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + path;
+    if (method === 'GET') url += '?ref=' + cfg.branch + '&t=' + Date.now();
+    return fetch(url, {
+      method: method,
+      headers: { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.message || ('GitHub error ' + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+  function b64ToText(b64) {
+    var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function textToB64(txt) {
+    var bytes = new TextEncoder().encode(txt), bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function connect(e) {
+    if (e) e.preventDefault();
+    cfg.owner = $('owner').value.trim(); cfg.repo = $('repo').value.trim(); cfg.token = $('token').value.trim();
+    if (!cfg.owner || !cfg.repo || !cfg.token) { $('loginStatus').textContent = 'Fill in all three fields.'; return; }
+    $('loginStatus').textContent = 'Connecting…'; $('loginStatus').className = 'status';
+    gh('GET', 'content.json').then(function (j) {
+      sha = j.sha; data = JSON.parse(b64ToText(j.content));
+      try {
+        if ($('remember').checked) localStorage.setItem('yalla-admin', JSON.stringify(cfg));
+        else localStorage.removeItem('yalla-admin');
+      } catch (err) {}
+      $('login').hidden = true; $('editor').hidden = false;
+      $('saveBtn').hidden = false; $('viewSite').hidden = false; $('logout').hidden = false;
+      renderAll(); setDirty(false); status('Signed in', 'ok');
+    }).catch(function (err) {
+      $('loginStatus').textContent = err.status === 401 ? 'The token was not accepted.' :
+        err.status === 404 ? 'Could not find content.json in that repository. Check the names, and that the token can access it.' : err.message;
+      $('loginStatus').className = 'status err';
+    });
+  }
+
+  /* ---------- rendering ---------- */
+  function logoSrc(path) { return previews[path] || path; }
+  function moveBtns(kind, i, n) {
+    return '<span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+      '<button class="small" type="button" data-action="up" data-kind="' + kind + '" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move up">↑</button>' +
+      '<button class="small" type="button" data-action="down" data-kind="' + kind + '" data-i="' + i + '"' + (i === n - 1 ? ' disabled' : '') + ' aria-label="Move down">↓</button>' +
+      '<button class="small danger" type="button" data-action="remove" data-kind="' + kind + '" data-i="' + i + '">Remove</button>';
+  }
+  function field(label, path, val, opts) {
+    opts = opts || {};
+    var tag = opts.area ? 'textarea' : 'input';
+    var attrs = ' data-path="' + path + '"' + (opts.ar ? ' dir="rtl" lang="ar"' : '') + (opts.kind ? ' data-kind="' + opts.kind + '"' : '');
+    var el = opts.area ? '<textarea' + attrs + '>' + esc(val) + '</textarea>' : '<input' + attrs + ' value="' + esc(val) + '">';
+    return '<label' + (opts.ar ? ' class="ar"' : '') + '>' + label + el + '</label>';
+  }
+  function renderPartners() {
+    var cats = data.categories.map(function (c) { return c.en; });
+    $('pcount').textContent = data.partners.length + ' partners';
+    $('partners').innerHTML = data.partners.map(function (p, i) {
+      var opts = cats.map(function (c) { return '<option' + (c === p.category ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+      if (cats.indexOf(p.category) < 0) opts = '<option selected>' + esc(p.category || 'Choose…') + '</option>' + opts;
+      return '<div class="item"><div class="item-head">' + moveBtns('partners', i, data.partners.length) + '</div>' +
+        '<div class="partner"><div class="logo-box">' +
+          (p.logo ? '<img class="logo" alt="" src="' + esc(logoSrc(p.logo)) + '">' : '<div class="logo" style="display:flex;align-items:center;justify-content:center;color:#666;font-size:13px">No logo</div>') +
+          '<span class="file"><button class="small" type="button" tabindex="-1">Upload logo</button><input type="file" accept="image/*" data-logo="' + i + '" aria-label="Upload logo for ' + esc(p.name) + '"></span>' +
+        '</div><div class="grid2">' +
+          field('Name (English)', 'partners.' + i + '.name', p.name) +
+          field('الاسم (عربي)', 'partners.' + i + '.nameAr', p.nameAr, { ar: true }) +
+          '<label>Category<select data-path="partners.' + i + '.category">' + opts + '</select></label>' +
+          field('Instagram (handle or link)', 'partners.' + i + '.instagram', p.instagram, { kind: 'handle' }) +
+        '</div></div></div>';
+    }).join('');
+  }
+  function renderCategories() {
+    $('categories').innerHTML = data.categories.map(function (c, i) {
+      var used = data.partners.filter(function (p) { return p.category === c.en; }).length;
+      return '<div class="item"><div class="item-head">' + moveBtns('categories', i, data.categories.length) + '</div><div class="grid2">' +
+        field('Name (English)', 'categories.' + i + '.en', c.en, { kind: 'category' }) +
+        field('الاسم (عربي)', 'categories.' + i + '.ar', c.ar, { ar: true }) +
+        '</div><p class="note" style="margin-top:8px">' + used + ' partner' + (used === 1 ? '' : 's') + '</p></div>';
+    }).join('');
+  }
+  function renderBilingual(kind) {
+    $(kind).innerHTML = data[kind].map(function (s, i) {
+      return '<div class="item"><div class="item-head">' + moveBtns(kind, i, data[kind].length) + '</div><div class="grid2">' +
+        field('Title (English)', kind + '.' + i + '.en.title', s.en.title) +
+        field('العنوان (عربي)', kind + '.' + i + '.ar.title', s.ar.title, { ar: true }) +
+        field('Description (English)', kind + '.' + i + '.en.desc', s.en.desc, { area: true }) +
+        field('الوصف (عربي)', kind + '.' + i + '.ar.desc', s.ar.desc, { area: true, ar: true }) +
+        '</div></div>';
+    }).join('');
+  }
+  function renderAll() {
+    document.querySelectorAll('[data-path^="contact."]').forEach(function (el) { el.value = get(el.dataset.path) || ''; });
+    renderPartners(); renderCategories(); renderBilingual('services'); renderBilingual('steps');
+  }
+
+  /* ---------- editing ---------- */
+  function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, data); }
+  function set(path, val) {
+    var keys = path.split('.'), o = data;
+    for (var i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+    o[keys[keys.length - 1]] = val;
+  }
+  function cleanHandle(v) {
+    v = v.trim();
+    var m = v.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+    if (m) return m[1];
+    return v.replace(/^@/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+  }
+  document.addEventListener('input', function (e) {
+    var el = e.target; if (!el.dataset || !el.dataset.path || !data) return;
+    set(el.dataset.path, el.value); setDirty(true);
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.dataset && el.dataset.kind === 'handle') { el.value = cleanHandle(el.value); set(el.dataset.path, el.value); }
+    if (el.dataset && el.dataset.kind === 'category') {
+      // keep partners pointing at a renamed category
+      var i = +el.dataset.path.split('.')[1], old = el.dataset.old;
+      if (old && old !== el.value) data.partners.forEach(function (p) { if (p.category === old) p.category = el.value; });
+      renderPartners(); renderCategories();
+    }
+    if (el.dataset && el.dataset.path && /^partners\.\d+\.category$/.test(el.dataset.path)) renderCategories();
+    if (el.dataset && el.dataset.logo !== undefined && el.files && el.files[0]) readLogo(+el.dataset.logo, el.files[0]);
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = e.target; if (el.dataset && el.dataset.kind === 'category') el.dataset.old = el.value;
+  });
+
+  function slug(s) { return String(s || 'partner').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'partner'; }
+  function readLogo(i, file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 320, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var url = c.toDataURL('image/png');
+        var path = 'assets/partners/' + slug(data.partners[i].name) + '-' + Date.now() + '.png';
+        uploads[path] = url.split(',')[1]; previews[path] = url;
+        data.partners[i].logo = path;
+        renderPartners(); setDirty(true);
+      };
+      img.onerror = function () { status('That file is not an image', 'err'); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-action]'); if (!b || !data) return;
+    var a = b.dataset.action, kind = b.dataset.kind, i = +b.dataset.i, list = data[kind];
+    if (a === 'up' || a === 'down') {
+      var j = a === 'up' ? i - 1 : i + 1; var t = list[i]; list[i] = list[j]; list[j] = t;
+    } else if (a === 'remove') {
+      if (kind === 'categories') {
+        var used = data.partners.filter(function (p) { return p.category === list[i].en; }).length;
+        if (used) { alert('Move the ' + used + ' partner(s) in this category to another category first.'); return; }
+      }
+      var label = kind === 'partners' ? list[i].name : (list[i].en && (list[i].en.title || list[i].en)) || 'this item';
+      if (!confirm('Remove "' + label + '"?')) return;
+      list.splice(i, 1);
+    } else if (a === 'add-partner') {
+      data.partners.unshift({ name: 'New partner', nameAr: '', category: (data.categories[0] || {}).en || '', instagram: '', logo: '' });
+    } else if (a === 'add-category') {
+      data.categories.push({ en: 'New category', ar: 'فئة جديدة' });
+    } else if (a === 'add-service') {
+      data.services.push({ en: { title: 'New service', desc: '' }, ar: { title: 'خدمة جديدة', desc: '' } });
+    } else if (a === 'add-step') {
+      data.steps.push({ en: { title: 'New step', desc: '' }, ar: { title: 'خطوة جديدة', desc: '' } });
+    } else return;
+    renderAll(); setDirty(true);
+  });
+
+  /* ---------- save ---------- */
+  function validate() {
+    for (var i = 0; i < data.partners.length; i++) {
+      var p = data.partners[i];
+      if (!p.name.trim()) return 'Partner ' + (i + 1) + ' needs a name.';
+      if (!p.instagram.trim()) return '"' + p.name + '" needs an Instagram handle.';
+      if (!p.logo) return '"' + p.name + '" needs a logo.';
+      if (!data.categories.some(function (c) { return c.en === p.category; })) return 'Choose a category for "' + p.name + '".';
+    }
+    return '';
+  }
+  function save() {
+    var err = validate(); if (err) { status(err, 'err'); return; }
+    $('saveBtn').disabled = true; status('Saving…', '');
+    var paths = Object.keys(uploads).filter(function (p) { return data.partners.some(function (x) { return x.logo === p; }); });
+    var chain = Promise.resolve();
+    paths.forEach(function (p) {
+      chain = chain.then(function () {
+        return gh('PUT', p, { message: 'Add partner logo ' + p, content: uploads[p], branch: cfg.branch }).then(function () { delete uploads[p]; });
+      });
+    });
+    chain.then(function () {
+      return gh('PUT', 'content.json', { message: 'Update website content', branch: cfg.branch, sha: sha,
+        content: textToB64(JSON.stringify(data, null, 2) + '\n') });
+    }).then(function (j) {
+      sha = j.content.sha; setDirty(false);
+      status('Saved ✓ The website updates in about 1–2 minutes.', 'ok');
+    }).catch(function (e) {
+      $('saveBtn').disabled = false;
+      status(e.status === 409 ? 'Someone else saved in the meantime. Reload this page and make the change again.' : 'Not saved: ' + e.message, 'err');
+    });
+  }
+
+  $('loginForm').addEventListener('submit', connect);
+  $('saveBtn').addEventListener('click', save);
+  $('viewSite').addEventListener('click', function () { window.open('https://yallamedia.com.qa/', '_blank', 'noopener'); });
+  $('logout').addEventListener('click', function () {
+    if (dirty && !confirm('You have unsaved changes. Sign out anyway?')) return;
+    try { localStorage.removeItem('yalla-admin'); } catch (e) {}
+    dirty = false; location.reload();
+  });
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  try {
+    var saved = JSON.parse(localStorage.getItem('yalla-admin') || 'null');
+    if (saved) { $('owner').value = saved.owner; $('repo').value = saved.repo; $('token').value = saved.token; $('remember').checked = true; connect(); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
